@@ -75,7 +75,9 @@ make.
 *How deadly was it, and for whom?* counts the line list's 162 cases by age class and outcome, with each age class's
 deaths and survivals as shares of it (70-79: 7 of 25 died, 28%), and by sex and outcome into a two-by-two: 14 of 99 men
 died and 5 of 63 women, 14.1% against 7.9%, a ratio of 1.78 (95% interval 0.67 to 4.71). The interval holds 1, and no
-study design is connected, so the ratio is named by its arithmetic and claims nothing about sex as a cause.
+study design is connected, so the ratio is named by its arithmetic and claims nothing about sex as a cause. The same
+two-by-two within age class, one table for each of the eight: across them, a Mantel-Haenszel ratio of 1.97 (95%
+interval 0.77 to 5.00), and Breslow-Day's test of alike odds ratios gives p = 0.75.
 
 *How long from exposure to onset, and from onset to death?* computes two columns for every case with rules written on
 the step: the days from the last day of exposure to onset, and from onset to death. The median from exposure to onset is

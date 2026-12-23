@@ -12,7 +12,7 @@ outbreak in South Korea, as published in the R package `outbreaks`.
 | `source/kdca_mers_2015_cases_cp949.csv` | The KDCA file as downloaded, CP949 |
 | `data/kdca_mers_2015_dictionary.csv` | Each KDCA column with a short English label, described in English, with data.go.kr's own Korean field description beside it and the codes of province and sex |
 | `data/mers_event_milestones.csv` | The outbreak as one event: emergence, detection and notification dates, and three candidate dates for early response complete, each with the action and its source |
-| `fieldwork-project.json.gz` | The Fieldwork project: *How quickly was each case detected and reported?*, *Who infected whom, and where?*, *Where were the cases in hospital?*, *Who were the 185 cases KDCA confirmed?*, *Did the outbreak’s response meet 7-1-7?* and six more, through *Did it come in waves?* |
+| `fieldwork-project.json.gz` | The Fieldwork project: *How quickly was each case detected and reported?*, *Who infected whom, and where?*, *Where were the cases in hospital?*, *Who were the 185 cases KDCA confirmed?*, *Did the outbreak’s response meet 7-1-7?* and six more, through *Were some hospitals deadlier, once age is allowed for?* |
 | `scripts/convert.R` | Reads the package's `.RData` and writes the two CSVs, changing no value |
 | `NOTICE.txt`, `provenance.json` | Where the data come from, the terms as found, and what was done |
 
@@ -102,6 +102,30 @@ starting with SK_76; and 65 cases with no recorded source, each a chain of one. 
 each dated case once (135; 27 have no onset date): 40 in generation 0, 28 in the first, 65 in the second, 2 in the
 third. The second generation is the large wave, the cases infected by the first generation's superspreaders. A table
 lists the chains by size. A chain is the record's: a recorded link is not a proven infection.
+
+*Were some hospitals deadlier, once age is allowed for?* compares each hospital's deaths with the deaths its cases'
+ages would give at the case fatality of all 162 cases, age class by age class (indirect standardization, Fieldwork's
+Rate with a denominator). Apply ruleset counts each case (`cases`, 1) and each death (`died`, 1 where `outcome` is
+Dead); Total within groups adds both up by `age_class` over every hospital, the reference; Rate divides `died` by
+`cases` by `loc_hosp`, the hospital a case was in, standardized by `age_class` against that reference, each figure with
+its exact Poisson 95% interval. Over every hospital, 19 deaths were observed and 19 expected: the reference is these
+same cases, so the comparison is of each hospital with the outbreak as a whole, not with a population.
+
+| Hospital | Observed | Expected | Observed over expected (95% interval) |
+| --- | --- | --- | --- |
+| Samsung Medical Center, Seoul | 7 | 8.21 | 0.853 (0.343 to 1.76) |
+| Pyeongtaek St. Mary, Hospital, Pyeongtaek, Gyeonggi | 5 | 3.62 | 1.38 (0.448 to 3.22) |
+| Konyang University Hospital, Daejeon | 4 | 2.29 | 1.75 (0.476 to 4.47) |
+| Dae Cheong Hospital, Daejeon | 2 | 2.17 | 0.922 (0.112 to 3.33) |
+| Pyeongtaek goodmorning hospital | 1 | 1.02 | 0.979 (0.0248 to 5.45) |
+
+Six hospitals had no death and a figure of 0, each with its interval; two, Gangdong Kyuang Hee University Hospital
+and Pyeongtaek fraternity hospital, had cases only aged 30 to 39, where no case died, so no death was expected and
+there is nothing to compare: the result names them with that reason. Every interval includes 1, so at this size no
+hospital's deaths differ from what its cases' ages would give. Rate's smallest denominator is set to 0, so a hospital
+of few cases is shown with the width of its interval rather than held back. Samsung Medical Center's two spellings
+stay two rows, as written. The line list is read with `age` as its value column, so the reference also carries the sum
+of ages in each class, which nothing reads.
 
 *Where were the cases in hospital?* now has a focus inset on its static map: Pyeongtaek enlarged in a circle a third of
 the figure wide, named Gyeonggi from the boundary, where four of the ten placed hospitals are within about 10 km of each

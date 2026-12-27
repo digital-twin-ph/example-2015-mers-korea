@@ -127,6 +127,22 @@ of few cases is shown with the width of its interval rather than held back. Sams
 stay two rows, as written. The line list is read with `age` as its value column, so the reference also carries the sum
 of ages in each class, which nothing reads.
 
+*How soon after onset did cases die, and did it differ by sex?* reads the line list into Fieldwork's Time to event:
+days from `dt_onset` to `dt_death`, a death being Dead in `outcome`, and every case without a death followed to 16 June
+2015, the day of the file's last diagnosis (the workflow's choice of cut, not the source's). One Kaplan–Meier curve per
+`sex`, the log-rank test between them and the risk by day 14; Chart draws each curve as steps with its 95% range.
+35 of the 162 cases are left out: 27 with no onset date, and 8 who died with no date of death (a ninth such death also
+has no onset). So 7 of the file's 19 deaths can be timed, and the curves are of those.
+
+| Sex | Followed | Deaths | Person-days | Risk by day 14 (95% interval) |
+| --- | --- | --- | --- | --- |
+| F | 54 | 2 | 770 | 3.8% (1% to 14.4%) |
+| M | 73 | 5 | 1,043 | 6.1% (2.3% to 15.5%) |
+
+The median is not reached in either. Log-rank chi-square 0.58 on 1 degree of freedom, p = 0.445: at this size the two
+curves do not differ. The log-rank test compares curves; it does not estimate a hazard ratio. A case followed to the cut
+alive is censored there, not known to have survived. Needs Fieldwork 0.237.0 or later.
+
 *Where were the cases in hospital?* now has a focus inset on its static map: Pyeongtaek enlarged in a circle a third of
 the figure wide, named Gyeonggi from the boundary, where four of the ten placed hospitals are within about 10 km of each
 other and their marks overlap at the scale of the country. The circle needs Fieldwork 0.145.0 or later; earlier

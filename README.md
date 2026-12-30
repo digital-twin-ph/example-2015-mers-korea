@@ -12,7 +12,7 @@ outbreak in South Korea, as published in the R package `outbreaks`.
 | `source/kdca_mers_2015_cases_cp949.csv` | The KDCA file as downloaded, CP949 |
 | `data/kdca_mers_2015_dictionary.csv` | Each KDCA column with a short English label, described in English, with data.go.kr's own Korean field description beside it and the codes of province and sex |
 | `data/mers_event_milestones.csv` | The outbreak as one event: emergence, detection and notification dates, and three candidate dates for early response complete, each with the action and its source |
-| `fieldwork-project.json.gz` | The Fieldwork project: *How quickly was each case detected and reported?*, *Who infected whom, and where?*, *Where were the cases in hospital?*, *Who were the 185 cases KDCA confirmed?*, *Did the outbreak’s response meet 7-1-7?* and six more, through *Were some hospitals deadlier, once age is allowed for?* |
+| `fieldwork-project.json.gz` | The Fieldwork project: twelve workflows from *How quickly was each case detected and reported?* through *How soon after onset did cases die, and did it differ by sex?*, targeting WHO-style Situation report, Gallery, and Story map |
 | `scripts/convert.R` | Reads the package's `.RData` and writes the two CSVs, changing no value |
 | `NOTICE.txt`, `provenance.json` | Where the data come from, the terms as found, and what was done |
 
@@ -147,6 +147,20 @@ alive is censored there, not known to have survived. Needs Fieldwork 0.237.0 or 
 the figure wide, named Gyeonggi from the boundary, where four of the ten placed hospitals are within about 10 km of each
 other and their marks overlap at the scale of the country. The circle needs Fieldwork 0.145.0 or later; earlier
 versions draw the same inset in a rectangle.
+
+**Notes, Writing towards, Gallery, and Story Map.** The project targets **Situation report, WHO style** (`sitrep-who`),
+**Gallery** (`gallery`), and **Story map** (`story-map`), assembled on Fieldwork's live canvas.
+
+- **WHO-style Situation report (`sitrep-who`):** Populates all written masthead and report sections (Report number, Data
+  as of, Highlights, Situation in numbers, Risk assessment, Preparedness and response, and Recommendations) alongside 9
+  source-verified authored draft notes spanning Background, Methods, Epidemiological update, Interpretation, and
+  Limitations — all explicitly marked as illustrative drafts for practitioner review.
+- **Gallery (`gallery`):** Marks all six visual figures across W2 (transmission tree), W3 (hospitals map with Gyeonggi
+  focus inset), W4 (KDCA weekly epidemic curve), W9 (offspring distribution), W10 (stacked epidemic curve by generation),
+  and W12 (Kaplan–Meier survival curves by sex).
+- **Story map (`story-map`):** Six chapters spanning May–July 2015 across the six visual outputs, all six Story Map
+  written parts populated as illustrative drafts, and three **Explore** stops with bundled SVG diagrams (*One outbreak,
+  twelve workflows*, *Superspreading and healthcare amplification*, and *What these teaching data do not say*).
 
 **Sources, in the write-up.** Each source step records what it is, who published it, where it was read, its licence and
 its citation, so the project's Notes say where every table came from and References lists them.
